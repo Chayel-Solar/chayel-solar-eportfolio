@@ -1,0 +1,834 @@
+/* ========================================
+   WRITING PAGE
+======================================== */
+
+.writing-page {
+  --writing-paper: #f3efdf;
+  --writing-ink: #453e32;
+  --writing-green: #657b56;
+  --writing-forest: #26382f;
+  --writing-pink: #d5a4b5;
+  --writing-sage: #a8b18b;
+  --writing-line: #d7cfbb;
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 60px 7% 100px;
+
+  color: var(--writing-ink);
+}
+
+.writing-page *,
+.writing-page *::before,
+.writing-page *::after {
+  box-sizing: border-box;
+}
+
+.writing-back {
+  font-family: monospace;
+  font-size: 13px;
+
+  color: var(--writing-green);
+  text-decoration: none;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.writing-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+
+  align-items: center;
+  gap: 40px;
+
+  padding: 55px 0 65px;
+
+  border-bottom: 1px solid var(--writing-line);
+}
+
+.writing-header h1 {
+  font-size: clamp(50px, 7vw, 105px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  font-weight: 400;
+
+  margin: 0 0 25px;
+}
+
+.writing-header h1 em {
+  color: var(--writing-green);
+  font-weight: 400;
+}
+
+.writing-header p {
+  max-width: 700px;
+
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.writing-header-art {
+  width: 100%;
+  height: auto;
+
+  opacity: 0.85;
+
+  animation: writing-float 7s ease-in-out infinite;
+}
+
+@keyframes writing-float {
+
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+
+}
+
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.writing-section {
+  padding-top: 65px;
+}
+
+.writing-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-bottom: 25px;
+  margin-bottom: 30px;
+
+  border-bottom: 1px solid var(--writing-line);
+}
+
+.writing-section-heading h2 {
+  font-size: clamp(35px, 5vw, 58px);
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--writing-green);
+
+  margin: 0;
+}
+
+.writing-section-heading span {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: #756b58;
+}
+
+.writing-category {
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+
+  color: var(--writing-green);
+
+  margin-bottom: 15px;
+}
+
+.writing-status {
+  font-family: monospace;
+  font-size: 11px;
+
+  color: #756b58;
+
+  margin-bottom: 18px;
+}
+
+
+/* ========================================
+   FEATURED PRISM ARTICLE
+======================================== */
+
+.featured-article {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  border: 1px solid var(--writing-line);
+}
+
+
+/* MATHEMATICAL ILLUSTRATION */
+
+.featured-article-visual {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  min-height: 380px;
+  padding: 35px;
+
+  background-color: var(--writing-forest);
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+
+  color: var(--writing-paper);
+}
+
+.equation-decoration {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+
+  width: 100%;
+  gap: 20px;
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-style: italic;
+
+  color: var(--writing-sage);
+}
+
+.equation-main {
+  font-size: 170px;
+  font-family: Georgia, serif;
+
+  line-height: 1.1;
+
+  color: var(--writing-pink);
+
+  transition: transform 0.5s ease;
+}
+
+.featured-article:hover .equation-main {
+  transform: scale(1.08);
+}
+
+.featured-article-visual > p {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+
+  color: var(--writing-sage);
+
+  margin-top: 25px;
+}
+
+
+/* FEATURED ARTICLE CONTENT */
+
+.featured-article-content {
+  padding: clamp(28px, 4vw, 55px);
+
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.featured-article-content h3 {
+  font-size: clamp(35px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+
+  margin: 20px 0;
+}
+
+.featured-article-content h4 {
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+
+  color: var(--writing-green);
+
+  margin: 0 0 25px;
+}
+
+.featured-article-content > p:not(.writing-category):not(.writing-status) {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   WRITING ROLE
+======================================== */
+
+.writing-role {
+  margin-top: 30px;
+  padding: 25px 0;
+
+  border-bottom: 1px solid var(--writing-line);
+}
+
+.writing-role h3 {
+  font-size: 27px;
+  font-weight: 400;
+
+  margin: 0 0 10px;
+}
+
+.writing-role span {
+  font-family: monospace;
+  font-size: 12px;
+
+  color: var(--writing-green);
+}
+
+.writing-role p {
+  max-width: 900px;
+
+  margin-top: 15px;
+
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   BUTTONS AND LINKS
+======================================== */
+
+.writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 15px 22px;
+
+  margin-top: 25px;
+}
+
+.writing-button {
+  display: inline-block;
+
+  padding: 12px 20px;
+
+  background: transparent;
+  border: 1px solid var(--writing-green);
+
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--writing-green);
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.writing-button:hover {
+  background: var(--writing-green);
+  color: var(--writing-paper);
+}
+
+.writing-text-link {
+  font-family: monospace;
+  font-size: 12px;
+
+  color: var(--writing-green);
+
+  text-decoration: none;
+  text-underline-offset: 5px;
+}
+
+.writing-text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   RESEARCH PAPERS
+======================================== */
+
+.research-paper-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 25px;
+}
+
+.research-paper {
+  display: grid;
+
+  grid-template-columns:
+    150px
+    minmax(0, 1fr);
+
+  gap: 35px;
+  align-items: center;
+
+  padding: 30px;
+
+  border: 1px solid var(--writing-line);
+  background: rgba(255, 255, 255, 0.12);
+
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.research-paper:hover {
+  border-color: var(--writing-sage);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+
+/* DOCUMENT ILLUSTRATION */
+
+.paper-document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  min-height: 180px;
+
+  background: #e5e6d6;
+}
+
+.paper-document-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  width: 78px;
+  height: 105px;
+
+  padding: 17px 12px;
+
+  background: var(--writing-paper);
+  border: 1px solid var(--writing-green);
+
+  box-shadow: 5px 5px 0 #a8b18b55;
+
+  transition: transform 0.4s ease;
+}
+
+.research-paper:hover .paper-document-icon {
+  transform: rotate(-4deg) translateY(-4px);
+}
+
+.paper-document-icon span {
+  display: block;
+
+  height: 1px;
+  width: 100%;
+
+  background: var(--writing-green);
+  opacity: 0.55;
+}
+
+.paper-document-icon span:first-child {
+  height: 3px;
+  width: 75%;
+  opacity: 0.9;
+
+  margin-bottom: 5px;
+}
+
+.paper-document-icon span:last-child {
+  width: 60%;
+}
+
+.paper-document p {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  color: var(--writing-green);
+}
+
+
+/* PAPER INFORMATION */
+
+.paper-content h3 {
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: 1.2;
+  font-weight: 400;
+
+  margin: 10px 0;
+}
+
+.paper-content h4 {
+  color: var(--writing-green);
+
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+
+  margin: 0 0 18px;
+}
+
+.paper-content > p:not(.writing-category) {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   CREATIVE AUTHORSHIP
+======================================== */
+
+.book-feature {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  border: 1px solid var(--writing-line);
+}
+
+
+/* EDITORIAL BOOK VISUAL */
+
+.book-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 470px;
+
+  padding: 40px 25px;
+
+  background: #e5d3d9;
+  color: var(--writing-forest);
+}
+
+.book-visual img {
+  width: 155px;
+  max-width: 70%;
+  height: auto;
+
+  margin-bottom: 20px;
+
+  opacity: 0.8;
+}
+
+.book-symbols {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.book-symbols span {
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 1;
+
+  font-style: italic;
+  font-weight: 400;
+}
+
+.book-symbols span:nth-child(2) {
+  color: #9a6c7c;
+}
+
+.book-visual > p {
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 5px;
+
+  margin-top: 25px;
+}
+
+
+/* BOOK DESCRIPTION */
+
+.book-content {
+  padding: clamp(28px, 4vw, 55px);
+}
+
+.book-content h3 {
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 1.05;
+
+  margin: 18px 0;
+}
+
+.book-content h4 {
+  font-size: 25px;
+  font-weight: 400;
+  font-style: italic;
+
+  color: var(--writing-green);
+
+  margin: 0 0 25px;
+}
+
+.book-content > p:not(.writing-category) {
+  font-size: 18px;
+  line-height: 1.7;
+
+  margin-bottom: 18px;
+}
+
+.book-details {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 30px;
+
+  margin: 30px 0;
+  padding: 25px 0;
+
+  border-top: 1px solid var(--writing-line);
+  border-bottom: 1px solid var(--writing-line);
+}
+
+.book-details > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.book-details strong {
+  font-size: 37px;
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--writing-green);
+}
+
+.book-details span {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+
+/* ========================================
+   CURRENT MANUSCRIPT
+======================================== */
+
+.current-manuscript {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 0.6fr);
+
+  align-items: center;
+
+  gap: 35px;
+
+  margin-top: 30px;
+  padding: 40px;
+
+  background: var(--writing-forest);
+  color: var(--writing-paper);
+}
+
+.current-manuscript .writing-category {
+  color: var(--writing-sage);
+}
+
+.current-manuscript h3 {
+  font-size: clamp(35px, 4vw, 50px);
+  font-weight: 400;
+
+  margin: 15px 0;
+}
+
+.current-manuscript p:not(.writing-category) {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.manuscript-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 20px;
+
+  border-left: 1px solid #a8b18b55;
+}
+
+.manuscript-stat strong {
+  font-size: clamp(45px, 5vw, 75px);
+  font-weight: 400;
+  font-style: italic;
+
+  color: var(--writing-pink);
+}
+
+.manuscript-stat span {
+  font-family: monospace;
+  font-size: 11px;
+
+  color: var(--writing-sage);
+}
+
+
+/* ========================================
+   PAGE FOOTER
+======================================== */
+
+.writing-page-footer {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 30px;
+
+  margin-top: 65px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--writing-line);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  .featured-article,
+  .book-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-article-visual {
+    min-height: 280px;
+  }
+
+  .book-visual {
+    min-height: 330px;
+  }
+
+  .research-paper {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 25px;
+    padding: 25px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .writing-page {
+    padding: 30px 6% 60px;
+  }
+
+  .writing-header {
+    grid-template-columns: minmax(0, 1fr) 70px;
+
+    gap: 15px;
+
+    padding: 35px 0;
+  }
+
+  .writing-header h1 {
+    font-size: clamp(38px, 10vw, 55px);
+    letter-spacing: -1px;
+  }
+
+  .writing-header p {
+    font-size: 17px;
+  }
+
+  .writing-section {
+    padding-top: 40px;
+  }
+
+  .writing-section-heading {
+    margin-bottom: 20px;
+  }
+
+  .writing-section-heading h2 {
+    font-size: 36px;
+  }
+
+  .featured-article-content,
+  .book-content {
+    padding: 25px;
+  }
+
+  .equation-main {
+    font-size: 125px;
+  }
+
+  .research-paper {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .paper-document {
+    min-height: 130px;
+    padding: 20px;
+  }
+
+  .current-manuscript {
+    grid-template-columns: 1fr;
+    padding: 25px;
+  }
+
+  .manuscript-stat {
+    border-left: none;
+    border-top: 1px solid #a8b18b55;
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .writing-header-art {
+    animation: none;
+  }
+
+  .writing-page *,
+  .writing-page *::before,
+  .writing-page *::after {
+    transition: none !important;
+  }
+
+}

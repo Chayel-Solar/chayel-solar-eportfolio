@@ -1,0 +1,323 @@
+/* FLOWER CONTAINER */
+
+.rose-container {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+
+  justify-self: center;
+}
+
+
+/* HEADING */
+
+.rose-heading {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.rose-heading h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.rose-arrow {
+  display: inline-block;
+  margin-top: 4px;
+
+  font-family: var(--font-serif);
+  font-size: 30px;
+  color: var(--fern);
+
+  animation:
+    arrow-float 2s ease-in-out infinite;
+}
+
+
+/* FLOATING ARROW ANIMATION */
+
+@keyframes arrow-float {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+
+}
+
+
+/* SVG ILLUSTRATION */
+
+.rose-stage {
+  position: relative;
+  width: 100%;
+}
+
+.botanical-rose {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flower-stem,
+.flower-leaf {
+  pointer-events: none;
+}
+
+
+/* STATISTICAL PETALS */
+
+.rose-petal {
+  cursor: pointer;
+  outline: none;
+}
+
+.rose-petal-shape {
+  stroke: #897B61;
+  stroke-width: 0.8;
+
+  transform-origin: 180px 150px;
+  transform-box: view-box;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.3s ease,
+    stroke-width 0.3s ease;
+}
+
+
+/* PETAL HOVER ANIMATION */
+
+.rose-petal:hover .rose-petal-shape,
+.rose-petal:focus-visible .rose-petal-shape {
+
+  transform:
+    translate(var(--move-x), var(--move-y))
+    scale(1.06);
+
+  filter:
+    brightness(1.08)
+    drop-shadow(0 4px 5px #493d3035);
+
+  stroke-width: 1.2;
+}
+
+.rose-petal.active .rose-petal-shape {
+  stroke: #526B42;
+  stroke-width: 1.1;
+}
+
+.rose-petal:focus-visible .rose-petal-shape {
+  stroke: #526B42;
+  stroke-width: 2.5;
+}
+
+
+/* ANNOTATION LAYER */
+
+.annotation-layer {
+  pointer-events: none;
+}
+
+
+/* FLOATING NOTE */
+
+.floating-note {
+
+  --note-width: min(205px, 75%);
+
+  position: absolute;
+
+  width: var(--note-width);
+
+  left: clamp(
+    0px,
+    var(--note-x),
+    calc(100% - var(--note-width))
+  );
+
+  top: clamp(
+    0px,
+    var(--note-y),
+    65%
+  );
+
+  z-index: 10;
+
+  padding: 14px 16px;
+
+  background-color:
+    rgba(246, 239, 223, 0.97);
+
+  border-left: 1px solid var(--fern);
+
+  box-shadow:
+    4px 4px 20px #493d3015;
+
+  animation:
+    note-reveal 0.4s ease-out both;
+
+  pointer-events: none;
+}
+
+
+/* POSITION LEFT-SIDE NOTES */
+
+.floating-note.note-left {
+
+  left: clamp(
+    0px,
+    calc(var(--note-x) - var(--note-width) - 8px),
+    calc(100% - var(--note-width))
+  );
+
+  border-left: none;
+  border-right: 1px solid var(--fern);
+}
+
+
+/* NOTE TEXT */
+
+.stat-category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--fern);
+}
+
+.floating-note h3 {
+  margin: 8px 0;
+
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+
+  color: var(--fern);
+}
+
+.floating-note h4 {
+  margin: 0 0 6px;
+
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.floating-note p {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.floating-note a {
+  display: inline-block;
+  margin-top: 12px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+
+  text-decoration: underline;
+
+  pointer-events: auto;
+}
+
+
+/* NOTE REVEAL ANIMATION */
+
+@keyframes note-reveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* LEGEND */
+
+.rose-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding-top: 14px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+
+  color: var(--ink);
+}
+
+.rose-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rose-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+
+  border: 0.5px solid #897B61;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 640px) {
+
+  .rose-container {
+    max-width: 440px;
+  }
+
+  .floating-note,
+  .floating-note.note-left {
+
+    position: relative;
+
+    left: auto;
+    top: auto;
+
+    width: 100%;
+
+    border-right: none;
+    border-left: 1px solid var(--fern);
+
+    margin-top: 12px;
+  }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rose-arrow,
+  .floating-note {
+    animation: none;
+  }
+
+  .rose-petal-shape {
+    transition: none;
+  }
+
+}

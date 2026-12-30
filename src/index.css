@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+
+/* DESIGN SYSTEM */
+
+:root {
+  --parchment: #F6EFDF;
+  --aged-paper: #E3D3B4;
+  --ink: #493D30;
+  --fern: #526B42;
+  --moss: #A3AF80;
+  --rose: #CE8D9D;
+  --pink: #EBC1C9;
+  --gold: #D8B16A;
+  --terminal: #293A35;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+
+/* GLOBAL RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  color: var(--ink);
+  font-family: var(--font-serif);
+
+  background-color: var(--parchment);
+
+  /* Parchment color variations */
+
+  background-image:
+    radial-gradient(
+      ellipse at 10% 10%,
+      #d8b16a18,
+      transparent 60%
+    ),
+
+    radial-gradient(
+      ellipse at 90% 45%,
+      #a3af8012,
+      transparent 55%
+    ),
+
+    radial-gradient(
+      ellipse at 30% 90%,
+      #ce8d9d10,
+      transparent 60%
+    );
+}
+
+
+/* SUBTLE PAPER GRAIN */
+
+body::before {
+  content: '';
+
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      #493d30 0.4px,
+      transparent 0.5px
+    );
+
+  background-size: 5px 5px;
+
+  opacity: 0.035;
+
+  pointer-events: none;
+  z-index: 100;
+}
+
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+
+/* TEXT SELECTION */
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--moss);
+  border-radius: 5px;
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

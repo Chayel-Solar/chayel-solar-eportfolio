@@ -1,0 +1,176 @@
+/* SCIENTIFIC NOTEBOOK AESTHETIC */
+
+
+/* NAVIGATION */
+
+.navbar {
+  border-bottom: 1px solid #493d3040;
+}
+
+.logo {
+  font-style: italic;
+}
+
+.navbar nav a {
+  position: relative;
+}
+
+.navbar nav a::after {
+  content: '';
+
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--fern);
+
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+
+/* HERO */
+
+.hero {
+  position: relative;
+
+  max-width: 1600px;
+  margin: 0 auto;
+
+  min-height: 90vh;
+}
+
+.hero h1 {
+  letter-spacing: -3px;
+}
+
+.hero-content h2 {
+  font-style: italic;
+}
+
+.eyebrow {
+  letter-spacing: 3px;
+}
+
+
+/* NOTEBOOK LINE */
+
+.hero-content::before {
+  content: '';
+
+  display: block;
+
+  width: 80px;
+  height: 1px;
+
+  margin-bottom: 24px;
+
+  background-color: var(--fern);
+}
+
+
+/* GEOMETRIC GRID BEHIND THE FLOWER */
+
+.rose-stage::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      #897b6118 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      #897b6118 1px,
+      transparent 1px
+    );
+
+  background-size: 24px 24px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at 50% 35%,
+      black 20%,
+      transparent 75%
+    );
+
+  pointer-events: none;
+}
+
+.botanical-rose {
+  position: relative;
+}
+
+
+/* VINTAGE STATISTIC ANNOTATIONS */
+
+.floating-note {
+  background-color: #f6efdfed;
+
+  border-top: 1px solid #897b6140;
+  border-bottom: 1px solid #897b6140;
+
+  box-shadow: 3px 4px 12px #493d3010;
+}
+
+.floating-note h3 {
+  color: var(--fern);
+}
+
+.floating-note p {
+  font-style: italic;
+}
+
+
+/* BOTANICAL COLORS */
+
+.rose-petal-shape {
+  fill-opacity: 0.88;
+}
+
+.rose-petal:hover .rose-petal-shape {
+  fill-opacity: 1;
+}
+
+
+/* BUTTON */
+
+.primary-button {
+  position: relative;
+  background: transparent;
+  letter-spacing: 1px;
+}
+
+.primary-button:hover {
+  box-shadow: 4px 4px 0 #526b4220;
+}
+
+
+/* CHAPTER DIVIDERS */
+
+.chapter {
+  border-top: 1px solid #897b6140;
+}
+
+.chapter h2 {
+  font-style: italic;
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar nav a::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+.design-motif {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+
+  transform: rotate(var(--motif-rotation, 0deg));
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.design-motif-animated {
+  animation: motif-float 7s ease-in-out infinite;
+}
+
+@keyframes motif-float {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(var(--motif-rotation, 0deg));
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(calc(var(--motif-rotation, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-motif-animated {
+    animation: none;
+  }
+}

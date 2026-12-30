@@ -1,0 +1,889 @@
+/* ========================================
+   EXPERIENCE PAGE
+======================================== */
+
+.experience-page {
+  --exp-paper: #f3efdf;
+  --exp-ink: #453e32;
+  --exp-forest: #26382f;
+  --exp-green: #657b56;
+  --exp-sage: #a8b18b;
+  --exp-pink: #d5a4b5;
+  --exp-line: #d7cfbb;
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 60px 7% 100px;
+
+  color: var(--exp-ink);
+}
+
+.experience-page *,
+.experience-page *::before,
+.experience-page *::after {
+  box-sizing: border-box;
+}
+
+.experience-back {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--exp-green);
+  text-decoration: none;
+}
+
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.experience-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 40px;
+
+  padding: 55px 0 35px;
+}
+
+.experience-header h1 {
+  font-size: clamp(50px, 7vw, 105px);
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1.05;
+
+  margin: 0 0 25px;
+}
+
+.experience-header h1 span {
+  font-size: 0.75em;
+}
+
+.experience-header h1 em {
+  color: var(--exp-green);
+  font-weight: 400;
+}
+
+.experience-header p {
+  max-width: 650px;
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.experience-header-art {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  opacity: 0.85;
+
+  animation:
+    experience-float 7s ease-in-out infinite;
+}
+
+@keyframes experience-float {
+
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+
+}
+
+
+/* ========================================
+   ANIMATED SCROLL ARROW
+======================================== */
+
+.experience-scroll-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 0 45px;
+  margin-bottom: 30px;
+
+  border-bottom: 1px solid var(--exp-line);
+}
+
+.experience-scroll-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 20px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--exp-green);
+  cursor: pointer;
+}
+
+.experience-scroll-label {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  transition: color 0.3s ease;
+}
+
+.experience-scroll-arrow {
+  display: block;
+
+  font-size: 45px;
+  line-height: 1.2;
+  font-weight: 300;
+
+  animation:
+    experience-arrow-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes experience-arrow-bounce {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+
+}
+
+.experience-scroll-button:hover {
+  color: var(--exp-forest);
+}
+
+.experience-scroll-button:focus-visible {
+  outline: 1px solid var(--exp-green);
+  outline-offset: 6px;
+}
+
+
+/* ========================================
+   EDUCATION
+======================================== */
+
+.experience-education {
+  padding: 25px 0 60px;
+
+  scroll-margin-top: 100px;
+
+  border-bottom: 1px solid var(--exp-line);
+}
+
+.experience-education > h2 {
+  font-size: clamp(40px, 5vw, 65px);
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--exp-green);
+
+  margin: 0 0 35px;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.education-card {
+  padding: 35px;
+
+  border: 1px solid var(--exp-line);
+  background: rgba(255, 255, 255, 0.18);
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.education-card:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-4px);
+  border-color: var(--exp-sage);
+}
+
+.education-date {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  color: var(--exp-green);
+}
+
+.education-card h3 {
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  margin: 20px 0;
+}
+
+.education-card h4 {
+  font-size: 21px;
+  font-weight: 400;
+
+  margin: 0 0 8px;
+}
+
+.education-specialization {
+  font-style: italic;
+  color: var(--exp-green);
+
+  margin: 0 0 25px;
+}
+
+.education-card ul {
+  padding-left: 19px;
+  margin-top: 25px;
+}
+
+.education-card li {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.education-card li::marker {
+  color: var(--exp-green);
+}
+
+
+/* ========================================
+   EXPERIENCE SECTION HEADING
+======================================== */
+
+.experience-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin: 65px 0 45px;
+}
+
+.experience-section-heading h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+
+  margin: 0;
+}
+
+.experience-section-heading span {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--exp-green);
+}
+
+
+/* ========================================
+   BOTANICAL TIMELINE
+======================================== */
+
+.experience-timeline {
+  --growth: 0;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 45px;
+
+  padding: 20px 0 60px;
+}
+
+
+/* FAINT STEM GUIDE */
+
+.experience-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  width: 1px;
+
+  background: var(--exp-sage);
+  opacity: 0.25;
+}
+
+
+/* GROWING STEM */
+
+.experience-stem {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+
+  width: 3px;
+
+  background: var(--exp-green);
+  border-radius: 50px;
+
+  transform-origin: top;
+  transform: scaleY(var(--growth));
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   TIMELINE ITEMS
+======================================== */
+
+.experience-item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    100px
+    minmax(0, 1fr);
+
+  align-items: start;
+}
+
+.experience-left .experience-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.experience-right .experience-card {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+
+/* TIMELINE NODES */
+
+.experience-node {
+  position: absolute;
+
+  top: 28px;
+  left: 50%;
+
+  height: 16px;
+  width: 16px;
+
+  border-radius: 50%;
+  border: 2px solid var(--exp-sage);
+
+  background: var(--exp-paper);
+
+  transform: translateX(-50%);
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+
+  z-index: 2;
+}
+
+.has-grown .experience-node {
+  border-color: var(--exp-green);
+  background: var(--exp-pink);
+}
+
+
+/* CONNECTING BRANCHES */
+
+.experience-node::after {
+  content: "";
+
+  position: absolute;
+  top: 5px;
+
+  width: 42px;
+  height: 1px;
+
+  background: var(--exp-green);
+
+  transform: scaleX(0);
+
+  transition: transform 0.5s ease;
+}
+
+.experience-left .experience-node::after {
+  right: 12px;
+  transform-origin: right;
+}
+
+.experience-right .experience-node::after {
+  left: 12px;
+  transform-origin: left;
+}
+
+.has-grown .experience-node::after {
+  transform: scaleX(1);
+}
+
+
+/* ========================================
+   GROWING LEAVES
+======================================== */
+
+.experience-leaf {
+  position: absolute;
+
+  top: -21px;
+
+  width: 28px;
+  height: 15px;
+
+  background: var(--exp-sage);
+  border: 1px solid var(--exp-green);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+}
+
+.experience-left .experience-leaf {
+  right: 6px;
+
+  border-radius: 0 90% 0 90%;
+
+  transform-origin: bottom right;
+
+  transform: rotate(25deg) scale(0);
+}
+
+.experience-right .experience-leaf {
+  left: 6px;
+
+  border-radius: 90% 0 90% 0;
+
+  transform-origin: bottom left;
+
+  transform: rotate(-25deg) scale(0);
+}
+
+.has-grown.experience-left .experience-leaf {
+  opacity: 1;
+  transform: rotate(25deg) scale(1);
+}
+
+.has-grown.experience-right .experience-leaf {
+  opacity: 1;
+  transform: rotate(-25deg) scale(1);
+}
+
+
+/* LEAF VEINS */
+
+.experience-leaf::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 2px;
+  right: 2px;
+
+  height: 1px;
+
+  background: var(--exp-green);
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   EXPERIENCE CARDS
+======================================== */
+
+.experience-card {
+  position: relative;
+
+  padding: 30px;
+
+  border: 1px solid var(--exp-line);
+  background: rgba(255, 255, 255, 0.15);
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+}
+
+.has-grown .experience-card {
+  border-color: var(--exp-sage);
+}
+
+.experience-card:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-4px);
+}
+
+.experience-category {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  color: var(--exp-green);
+
+  margin: 0 0 15px;
+}
+
+.experience-date {
+  font-family: monospace;
+  font-size: 13px;
+
+  color: #756b58;
+
+  margin-bottom: 12px;
+}
+
+.experience-card h3 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+
+  margin: 12px 0;
+}
+
+.experience-card h4 {
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--exp-green);
+
+  margin: 12px 0 20px;
+}
+
+.experience-description {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* RESPONSIBILITIES */
+
+.experience-responsibilities {
+  margin: 20px 0;
+  padding-left: 17px;
+}
+
+.experience-responsibilities li {
+  font-size: 16px;
+  line-height: 1.65;
+
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.experience-responsibilities li::marker {
+  color: var(--exp-green);
+}
+
+
+/* SKILL LABELS */
+
+.experience-skills {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 25px;
+}
+
+.experience-skills span {
+  padding: 7px 10px;
+
+  font-family: monospace;
+  font-size: 10px;
+
+  color: var(--exp-forest);
+  background: #e7e8d8;
+}
+
+
+/* ========================================
+   ADDITIONAL EXPERIENCE
+======================================== */
+
+.experience-additional {
+  display: flex;
+  align-items: center;
+
+  gap: 45px;
+
+  padding: 45px 0 65px;
+  margin-bottom: 65px;
+
+  border-bottom: 1px solid var(--exp-line);
+}
+
+.experience-additional img {
+  width: 160px;
+  max-width: 25%;
+  height: auto;
+}
+
+.experience-additional h2 {
+  font-size: 36px;
+  font-weight: 400;
+
+  margin: 0 0 20px;
+}
+
+.experience-additional h3 {
+  font-size: 24px;
+  font-weight: 400;
+
+  color: var(--exp-green);
+
+  margin: 0 0 12px;
+}
+
+.experience-additional p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   LINKEDIN SECTION
+======================================== */
+
+.experience-connect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 40px;
+
+  padding: 45px;
+
+  background: var(--exp-forest);
+  color: var(--exp-paper);
+}
+
+.experience-connect img {
+  max-width: 25%;
+  width: 130px;
+  height: auto;
+}
+
+.experience-connect h2 {
+  font-size: clamp(35px, 5vw, 60px);
+  font-style: italic;
+  font-weight: 400;
+
+  color: #e3bcc9;
+
+  margin: 0 0 25px;
+}
+
+.experience-connect a {
+  display: inline-block;
+
+  padding: 12px 20px;
+
+  border: 1px solid var(--exp-sage);
+
+  color: var(--exp-paper);
+
+  font-family: monospace;
+  font-size: 13px;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.experience-connect a:hover {
+  background: var(--exp-paper);
+  color: var(--exp-forest);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .experience-timeline {
+    padding-left: 50px;
+    gap: 30px;
+  }
+
+  .experience-timeline::before {
+    left: 16px;
+  }
+
+  .experience-stem {
+    left: 15px;
+  }
+
+  .experience-item {
+    display: block;
+  }
+
+  .experience-node {
+    left: -34px;
+  }
+
+  .experience-item .experience-node::after {
+    right: auto;
+    left: 12px;
+    width: 22px;
+
+    transform-origin: left;
+  }
+
+  .experience-item .experience-leaf {
+    right: auto;
+    left: 6px;
+
+    border-radius: 90% 0 90% 0;
+
+    transform-origin: bottom left;
+
+    transform: rotate(-25deg) scale(0);
+  }
+
+  .experience-item.has-grown .experience-leaf {
+    transform: rotate(-25deg) scale(1);
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .experience-page {
+    padding: 30px 5% 60px;
+  }
+
+  .experience-header {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    gap: 12px;
+
+    padding: 35px 0 10px;
+  }
+
+  .experience-header h1 {
+    font-size: clamp(38px, 10vw, 55px);
+    letter-spacing: -1.5px;
+  }
+
+  .experience-header p {
+    font-size: 17px;
+  }
+
+  .experience-scroll-container {
+    padding: 15px 0 25px;
+  }
+
+  .experience-scroll-label {
+    font-size: 10px;
+  }
+
+  .experience-scroll-arrow {
+    font-size: 34px;
+  }
+
+  .experience-education {
+    padding: 15px 0 40px;
+  }
+
+  .education-grid {
+    gap: 18px;
+  }
+
+  .education-card {
+    padding: 25px;
+  }
+
+  .education-card h3 {
+    font-size: 29px;
+  }
+
+  .experience-section-heading {
+    margin: 45px 0 30px;
+  }
+
+  .experience-card {
+    padding: 22px;
+  }
+
+  .experience-card h3 {
+    font-size: 28px;
+  }
+
+  .experience-additional {
+    gap: 15px;
+
+    padding: 25px 0 40px;
+  }
+
+  .experience-additional img {
+    width: 80px;
+  }
+
+  .experience-additional h2 {
+    font-size: 28px;
+  }
+
+  .experience-connect {
+    padding: 25px;
+    gap: 20px;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-header-art,
+  .experience-scroll-arrow {
+    animation: none;
+  }
+
+  .experience-page *,
+  .experience-page *::before,
+  .experience-page *::after {
+    transition: none !important;
+  }
+
+  .experience-stem {
+    transform: scaleY(1);
+  }
+
+}
