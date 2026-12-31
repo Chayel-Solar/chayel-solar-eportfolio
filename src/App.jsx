@@ -113,12 +113,26 @@ function Home() {
             computation, and humanity.
           </p>
 
-          <Link
-            to="/research"
-            className="hero-button"
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "12px",
+            }}
           >
-            Explore my research ↓
-          </Link>
+            <Link to="/research" className="hero-button">
+              Explore my research ↓
+            </Link>
+
+            <a
+              href={`${import.meta.env.BASE_URL}documents/resume.pdf`}
+              download="Chayel-Solar-Resume.pdf"
+              className="hero-button"
+            >
+              Download Résumé ↓
+            </a>
+          </div>
 
         </div>
 
